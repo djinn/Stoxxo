@@ -136,7 +136,55 @@ These are the seven strategies published under the **Stoxxo** name and used as s
 
 ---
 
-## 4. The risk fields (what the bracket is made of)
+## 4. Relevance — where each strategy works, and where it does not
+
+All seven are **directional, single-instrument, closed-candle** rules. That one sentence explains most of their fit: they need a market that keeps moving one way long enough to pay for the stop, and they say nothing about volatility, premium, correlation or margin.
+
+Everything in this section is trading judgement, tagged **[A]** — it comes from using these tools in live markets, not from the software.
+
+### 4.1 By market condition
+
+| Condition | What the seven do | Verdict |
+|---|---|---|
+| Strong trend (day or week) | Super Trend, PSAR Super Trend, Pivot Point Super Trend and EMA all align with it | ✅ their best case |
+| Quiet range | trend tools flip repeatedly and bleed the stop; Stochastic is the only one built for this | ⚠️ Stochastic only, small size |
+| Volatility expanding out of a squeeze | Channel BreakOut and Volty Expan fire early, while the move is still young | ✅ for **buying** options or futures |
+| Volatility collapsing / theta decay | none of them measures implied volatility or time value | ❌ no strategy here |
+| Event days (results, budget, expiry) | stops gap through the level; ATR-based stops lag reality | ❌ stand aside |
+
+### 4.2 By instrument
+
+| Instrument | Which strategies fit | Why |
+|---|---|---|
+| Index futures (NIFTY, BANKNIFTY) | all except Stochastic | trends are cleaner and costs are low; `MIS` intraday or `NRML` carry |
+| Stock futures | Super Trend, EMA, Channel BreakOut | liquidity varies by name; keep `MaxLTPDifference` tight |
+| Cash equity, delivery | EMA and Super Trend on daily candles | slow, and overnight gaps sit inside the stop |
+| **Option buying** | Channel BreakOut, Volty Expan, Super Trend | long gamma matches expansion and trend; loss is capped at premium |
+| **Option selling** | ❌ none as a strategy; four of them only as a directional filter | needs IV, greeks, SPAN margin, hedges and adjustments — all absent |
+| Multi-leg spreads, straddles, condors | ❌ none | the bridge places one order per message; no atomic multi-leg, no margin benefit |
+
+### 4.3 Strategy by strategy
+
+| Strategy | Use it for | Do not use it for | Why |
+|---|---|---|---|
+| Super Trend | trend following on futures; a regime filter for put selling | range markets, expiry-day scalps | flips repeatedly without a trend; its stop is the band, so it needs range to breathe |
+| PSAR Super Trend | confirming a trend that already exists; trailing an option-buying trade | catching the first move | confirmation arrives late; two filters mean fewer, later entries |
+| Pivot Point Super Trend | intraday levels; a weekly strike reference for sellers | fast 3–5 minute trading | pivots are session statistics, not intraday triggers |
+| EMA cross | slow swing on 60 minute or daily; regime filter | choppy 3–5 minute charts | crossovers lag and whipsaw in sideways markets |
+| Channel BreakOut | buying options ahead of expansion; futures breakouts | selling premium | it detects expansion — the worst regime for a short option |
+| Stochastic | range trading; timing entries inside a range | strong trends | pins at 0 or 100 in a trend, and mean reversion fights momentum |
+| Volty Expan | buying options or strangles before a move; intraday momentum | any short-volatility position | it fires exactly when a seller's position starts to hurt |
+
+### 4.4 The "selling options with Stoxxo" claim
+
+The bridge can place the sell orders: `NRML`, CE or PE, a per-leg `StopLoss`, and `SquareOffStrategy` as a kill switch. What it cannot do is decide the trade.
+
+None of the seven strategies is a premium-selling strategy. Four are direction filters, one is mean reversion, two are long-volatility triggers. A seller still needs implied-volatility rank, delta-based strike selection, SPAN margin, hedge construction, adjustment ladders and rollover rules — not one of which appears in the software's vocabulary.
+
+Practical reading: use Super Trend or EMA as a **filter** ("sell puts only while the trend is up"), never as the reason to sell. And note that `MIS` is squared off by the broker near 15:20 IST, so a short option meant to decay overnight must be placed as `NRML`. **[A]**
+
+
+## 5. The risk fields (what the bracket is made of)
 
 Every one of these names appears as literal text in the shipped interface definition, so the **fields exist**; their exact arithmetic is the platform's, not the app's. **[E names][A behaviour]**
 
@@ -160,7 +208,7 @@ Exit priority: **whichever of target / stop / timeout happens first** closes the
 
 ---
 
-## 5. Instruments, sessions and order types
+## 6. Instruments, sessions and order types
 
 | Item | Values carried by the app **[E]** |
 |---|---|
@@ -175,7 +223,7 @@ Exit priority: **whichever of target / stop / timeout happens first** closes the
 
 ---
 
-## 6. Worked example
+## 7. Worked example
 
 > **BUY RELIANCE, 5-minute Super Trend flip.** **[A — illustrative numbers]**
 
@@ -195,7 +243,7 @@ Result: fixed risk per trade, defined reward, and no position left unmanaged —
 
 ---
 
-## 7. Assumptions (read this before using anything above)
+## 8. Assumptions (read this before using anything above)
 
 1. **The application contains no indicator maths.** It routes orders and prices; the strategy runs in TradingView/AmiBroker/MT/NinjaTrader or the vendor's signal service. **[E]**
 2. **All numeric parameters are defaults, not recovered values.** ATR length, multipliers, EMA periods, Donchian length, Stochastic settings, breakout thresholds — none of these constants appear in the app. They are marked **[A]** and must be tuned and tested.
@@ -208,7 +256,7 @@ Result: fixed risk per trade, defined reward, and no position left unmanaged —
 
 ---
 
-## 8. How this was gathered (string analysis)
+## 9. How this was gathered (string analysis)
 
 Method: **static string analysis** — reading the literal text that the published application and its interface library carry (identifier names, UI labels, protocol fields). No debugger, no execution, no strategy source code, and no attempt to recover compiled logic. Strings tell you *what vocabulary the program speaks*; they do not tell you the numbers behind it.
 
@@ -225,7 +273,7 @@ Method: **static string analysis** — reading the literal text that the publish
 
 ---
 
-## 9. What this document cannot tell you
+## 10. What this document cannot tell you
 
 - The **numbers**: ATR length/multiplier, EMA periods, thresholds, trailing step, break-even trigger.
 - **Which** of the seven strategies a given user is running (that is configuration, not code).
@@ -234,7 +282,7 @@ Method: **static string analysis** — reading the literal text that the publish
 
 ---
 
-## 10. Glossary
+## 11. Glossary
 
 | Term | Plain meaning |
 |---|---|
