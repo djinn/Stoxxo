@@ -175,15 +175,6 @@ Everything in this section is trading judgement, tagged **[A]** — it comes fro
 | Stochastic | range trading; timing entries inside a range | strong trends | pins at 0 or 100 in a trend, and mean reversion fights momentum |
 | Volty Expan | buying options or strangles before a move; intraday momentum | any short-volatility position | it fires exactly when a seller's position starts to hurt |
 
-### 4.4 The "selling options with Stoxxo" claim
-
-The bridge can place the sell orders: `NRML`, CE or PE, a per-leg `StopLoss`, and `SquareOffStrategy` as a kill switch. What it cannot do is decide the trade.
-
-None of the seven strategies is a premium-selling strategy. Four are direction filters, one is mean reversion, two are long-volatility triggers. A seller still needs implied-volatility rank, delta-based strike selection, SPAN margin, hedge construction, adjustment ladders and rollover rules — not one of which appears in the software's vocabulary.
-
-Practical reading: use Super Trend or EMA as a **filter** ("sell puts only while the trend is up"), never as the reason to sell. And note that `MIS` is squared off by the broker near 15:20 IST, so a short option meant to decay overnight must be placed as `NRML`. **[A]**
-
-
 ## 5. The risk fields (what the bracket is made of)
 
 Every one of these names appears as literal text in the shipped interface definition, so the **fields exist**; their exact arithmetic is the platform's, not the app's. **[E names][A behaviour]**
