@@ -12,6 +12,12 @@
 | **[P]** | **P**ublished — part of the strategy set the vendor publishes under the Stoxxo name. |
 | **[A]** | **A**ssumption — a reasonable default or interpretation, **not** proof from the app. Verify before trading. |
 
+## About the author and this analysis
+
+This analysis was written by an author who **regularly trades** Indian markets — cash equities, index and stock futures, and options — and who checked every statement against what the software itself exposes. The rule followed throughout: what the software shows is stated as fact and tagged **[E]**; what comes from trading experience is tagged **[A]** and called an assumption. Where there is no evidence, no certainty is pretended.
+
+This document is educational. It is not investment advice, it promises no profit, and it is no substitute for your own testing.
+
 ---
 
 ## 1. In one paragraph
